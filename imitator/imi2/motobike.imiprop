@@ -1,0 +1,1 @@
+property := #synth EF((loc[Motorbike1] = CS1 || loc[Motorbike2] = CS2) && (loc[Visitor1] = CS1 || loc[Visitor2] = CS2));

@@ -1,0 +1,54 @@
+(* Motorbike Automata *)
+automaton Motorbike1
+synclabs: request1, return1;
+loc Available1: invariant True
+    when True sync request1 goto InUse1;
+loc InUse1: invariant True
+    when True sync return1 goto Available1;
+end
+
+automaton Motorbike2
+synclabs: request2, return2;
+loc Available2: invariant True
+    when True sync request2 goto InUse2;
+loc InUse2: invariant True
+    when True sync return2 goto Available2;
+end
+
+(* Visitor Automata *)
+automaton Visitor1
+synclabs: request1, return1;
+loc Waiting1: invariant True
+    when True sync request1 goto Riding1;
+loc Riding1: invariant True
+    when True sync return1 goto Waiting1;
+end
+
+automaton Visitor2
+synclabs: request2, return2;
+loc Waiting2: invariant True
+    when True sync request2 goto Riding2;
+loc Riding2: invariant True
+    when True sync return2 goto Waiting2;
+end
+
+automaton Visitor3
+synclabs: request1, request2, return1, return2;
+loc Waiting3: invariant True
+    when True sync request1 goto Riding3;
+    when True sync request2 goto Riding3;
+loc Riding3: invariant True
+    when True sync return1 goto Waiting3;
+    when True sync return2 goto Waiting3;
+end
+
+(* Initialisation *)
+init := {
+    discrete =
+		loc[Motorbike1] := Available1,
+		loc[Motorbike2] := Available2,
+		loc[Visitor1] := Waiting1,
+		loc[Visitor2] := Waiting2,
+		loc[Visitor3] := Waiting3;
+}
+end

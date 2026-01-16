@@ -1,0 +1,30 @@
+(* Motorbike Sharing System *)
+
+(* Visitor *)
+automaton visitor
+synclabs: request, ride, return;
+loc Waiting: invariant True
+    when True sync request goto Requested;
+loc Requested: invariant True
+    when True sync ride goto Riding;
+loc Riding: invariant True
+	when True sync return goto Waiting;
+end
+
+(* Motorbike *)
+automaton motorbike
+synclabs: request, ride, return;
+loc Available: invariant True
+    when True sync request goto Requested;
+loc Requested: invariant True
+    when True sync ride goto InUse;
+loc InUse: invariant True
+    when True sync return goto Available;
+end
+
+init := {
+    discrete =
+		loc[visitor] := Waiting,
+		loc[motorbike] := Available;
+}
+end

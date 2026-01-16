@@ -1,0 +1,25 @@
+(* Motorbike Automaton *)
+automaton Motorbike
+synclabs: request, return;
+loc Idle: invariant True
+    when True sync request goto Active;
+loc Active: invariant True
+    when True sync return goto Idle;
+end
+
+(* Visitor Automaton *)
+automaton Visitor
+synclabs: request, return;
+loc Waiting: invariant True
+    when True sync request goto Riding;
+loc Riding: invariant True
+    when True sync return goto Waiting;
+end
+
+(* Initialisation *)
+init := {
+    discrete =
+		loc[Motorbike] := Idle,
+		loc[Visitor] := Waiting;
+}
+end

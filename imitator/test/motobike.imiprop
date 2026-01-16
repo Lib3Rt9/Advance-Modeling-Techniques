@@ -1,0 +1,1 @@
+property := #synth forall i:[1..3] (EF(loc[Visitor[i]] = Riding));
